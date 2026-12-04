@@ -13,7 +13,7 @@
     "test": "npm run test:bootstrap && npm run test:hooks && npm run test -w server && npm run test -w cli && npm run test -w client --if-present",
     "test:bootstrap": "node --test scripts/dev-bootstrap.test.mjs",
     "test:hooks": "node --test .claude/hooks/contributing-check.test.mjs",
-    "build": "npm run build -w server && npm run build -w cli && npm run build -w client",
+    "build": "npm run build -w server && npm run build -w cli && npm run build -w client && node --input-type=commonjs -e 'const fs = require(\"node:fs\"); fs.rmSync(\"dist\", { recursive: true, force: true }); fs.cpSync(\"client/dist\", \"dist\", { recursive: true });'", 
     "lint": "npm run lint -w server && npm run lint -w cli",
     "build:server": "npm run build -w server",
     "test:migrations": "npm run test:migrations -w server",
