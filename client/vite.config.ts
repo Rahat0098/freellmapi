@@ -5,7 +5,11 @@ import path from 'path'
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, path.resolve(__dirname, '..'), '')
-  const serverPort = env.PORT ?? process.env.PORT ?? 3001
+  const serverPort = env.SERVER_PORT ?? process.env.SERVER_PORT ?? env.BACKEND_PORT ?? process.env.BACKEND_PORT ?? 3001
+  const requestedClientPort = env.VITE_PORT ?? process.env.VITE_PORT ?? env.PORT ?? process.env.PORT
+  const clientPort = requestedClientPort && Number.isInteger(Number(requestedClientPort))
+    ? Number(requestedClientPort)
+    : 5173
 
   return {
     plugins: [react(), tailwindcss()],
@@ -20,6 +24,8 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
+      port: clientPort,
+      strictPort: true,
       proxy: {
         // Force IPv4 — on Windows + Node 17+, `localhost` resolves to ::1 first,
         // which can collide with wslrelay / Docker Desktop listeners on the same port.
